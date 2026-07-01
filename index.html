@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>TYPELESS 小白安装闯关课</title>
+    <meta
+      name="description"
+      content="一份给中国 Windows 用户准备的 Typeless 小白安装教程：从官网、下载、安装、权限到第一次语音输入。"
+    />
+    <meta name="theme-color" content="#09090b" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2309090b'/%3E%3Cpath d='M25 55c8 0 8-20 16-20s8 30 17 30 8-22 17-22' fill='none' stroke='%23f0c15a' stroke-width='9' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --void: #09090b;
+        --panel: rgba(17, 18, 22, 0.78);
+        --panel-strong: rgba(25, 25, 30, 0.92);
+        --paper: #f6f1e7;
+        --muted: #b7ad9a;
+        --quiet: #786f61;
+        --gold: #f0c15a;
+        --red: #d84b3a;
+        --green: #4f8b63;
+        --cyan: #82c8d8;
+        --line: rgba(246, 241, 231, 0.14);
+        --line-strong: rgba(240, 193, 90, 0.36);
+        --shadow: rgba(0, 0, 0, 0.42);
+        --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        --sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: var(--paper);
+        font-family: var(--sans);
+        background:
+          radial-gradient(circle at 78% 12%, rgba(240, 193, 90, 0.12), transparent 30%),
+          linear-gradient(rgba(246, 241, 231, 0.035) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(246, 241, 231, 0.024) 1px, transparent 1px),
+          linear-gradient(135deg, #09090b 0%, #111216 46%, #18130f 100%);
+        background-size: auto, 36px 36px, 36px 36px, auto;
+        overflow: hidden;
+      }
+
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      ::selection {
+        background: rgba(240, 193, 90, 0.34);
+      }
+
+      .topline {
+        position: fixed;
+        inset: 0 0 auto;
+        z-index: 30;
+        height: 3px;
+        background: rgba(246, 241, 231, 0.08);
+      }
+
+      #bar {
+        display: block;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, var(--gold), var(--cyan), var(--green));
+        transition: width 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .chapter-rail {
+        position: fixed;
+        left: 22px;
+        top: 22px;
+        bottom: 22px;
+        z-index: 20;
+        width: 118px;
+        padding: 18px 14px;
+        border: 1px solid var(--line);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: rgba(9, 9, 11, 0.72);
+        box-shadow: 0 18px 60px var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .brand {
+        color: var(--paper);
+        font-weight: 800;
+        line-height: 1.16;
+      }
+
+      .chapter-rail span,
+      .chapter-rail output {
+        color: var(--quiet);
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .meter {
+        height: 98px;
+        margin: 8px 0 4px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        align-items: end;
+        gap: 5px;
+      }
+
+      .meter i {
+        display: block;
+        min-height: 12px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--gold), rgba(240, 193, 90, 0.14));
+        opacity: 0.42;
+        transform-origin: bottom;
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+
+      .meter i:nth-child(1) {
+        height: 34%;
+      }
+
+      .meter i:nth-child(2) {
+        height: 74%;
+        animation-delay: 0.12s;
+      }
+
+      .meter i:nth-child(3) {
+        height: 48%;
+        animation-delay: 0.24s;
+      }
+
+      .meter i:nth-child(4) {
+        height: 88%;
+        animation-delay: 0.36s;
+      }
+
+      .meter i:nth-child(5) {
+        height: 42%;
+        animation-delay: 0.48s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0.32;
+          transform: scaleY(0.78);
+        }
+
+        50% {
+          opacity: 0.86;
+          transform: scaleY(1);
+        }
+      }
+
+      .chapter-rail output {
+        margin-top: auto;
+        color: var(--gold);
+      }
+
+      .back {
+        position: fixed;
+        top: 24px;
+        right: 24px;
+        z-index: 35;
+        min-height: 38px;
+        padding: 0 15px;
+        border: 1px solid rgba(246, 241, 231, 0.18);
+        border-radius: 8px;
+        color: var(--muted);
+        background: rgba(9, 9, 11, 0.62);
+        cursor: pointer;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      }
+
+      body:not([data-step="0"]) .back {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .back:hover,
+      .back:focus-visible {
+        color: var(--paper);
+        border-color: var(--line-strong);
+      }
+
+      #deck {
+        position: fixed;
+        inset: 0;
+      }
+
+      .slide {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 62px 34px 56px 164px;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translate3d(0, 28px, 0) scale(0.985);
+        transition:
+          opacity 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.44s cubic-bezier(0.16, 1, 0.3, 1),
+          visibility 0.44s;
+      }
+
+      .slide.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+      }
+
+      .slide.past {
+        transform: translate3d(0, -24px, 0) scale(0.99);
+      }
+
+      .inner {
+        width: min(820px, 100%);
+        margin: auto;
+      }
+
+      .eyebrow,
+      .step-no {
+        margin: 0 0 22px;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2 {
+        margin: 0;
+        max-width: 820px;
+        color: var(--paper);
+        font-weight: 850;
+        letter-spacing: 0;
+      }
+
+      h1 {
+        font-size: clamp(38px, 7vw, 76px);
+        line-height: 1.06;
+      }
+
+      h2 {
+        font-size: clamp(30px, 5.3vw, 54px);
+        line-height: 1.16;
+      }
+
+      .lead,
+      .body,
+      .if,
+      .wechat-note {
+        max-width: 720px;
+        font-size: 19px;
+        line-height: 1.82;
+      }
+
+      .lead {
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: clamp(19px, 2.5vw, 25px);
+      }
+
+      .body {
+        margin: 24px 0 0;
+        color: var(--muted);
+      }
+
+      .body strong,
+      .if strong {
+        color: var(--paper);
+      }
+
+      .wechat-note {
+        margin: 18px 0 0;
+        color: var(--quiet);
+        font-size: 15px;
+      }
+
+      .if {
+        margin: 18px 0 0;
+        padding-left: 16px;
+        border-left: 2px solid var(--line-strong);
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .next,
+      .copy,
+      .link-button {
+        min-height: 42px;
+        border: 1px solid rgba(246, 241, 231, 0.16);
+        border-radius: 8px;
+        color: var(--paper);
+        background: rgba(246, 241, 231, 0.07);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+
+      .next,
+      .link-button {
+        padding: 0 17px;
+      }
+
+      .primary {
+        border-color: rgba(240, 193, 90, 0.52);
+        color: #16130d;
+        background: var(--gold);
+        font-weight: 800;
+      }
+
+      .next:hover,
+      .next:focus-visible,
+      .copy:hover,
+      .copy:focus-visible,
+      .link-button:hover,
+      .link-button:focus-visible {
+        transform: translateY(-1px);
+        border-color: var(--line-strong);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .card,
+      .cmd,
+      .links,
+      .checklist,
+      .contact {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: 0 18px 58px rgba(0, 0, 0, 0.18);
+      }
+
+      .card {
+        min-height: 138px;
+        padding: 18px;
+      }
+
+      .card b {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--paper);
+        font-size: 18px;
+      }
+
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.72;
+      }
+
+      .cmd {
+        position: relative;
+        margin-top: 20px;
+        padding: 18px 86px 18px 18px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 62px;
+        background: var(--panel-strong);
+      }
+
+      .cmd code {
+        color: var(--paper);
+        font-family: var(--mono);
+        font-size: 15px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+
+      .tag,
+      .prompt {
+        flex: 0 0 auto;
+        color: var(--gold);
+        font-family: var(--mono);
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+
+      .copy {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        min-height: 36px;
+        padding: 0 12px;
+        color: var(--muted);
+      }
+
+      .links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+        margin-top: 20px;
+        overflow: hidden;
+      }
+
+      .links a {
+        min-height: 62px;
+        padding: 16px;
+        border-right: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        color: var(--paper);
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+      }
+
+      .links a:nth-child(2n) {
+        border-right: 0;
+      }
+
+      .links a small {
+        color: var(--quiet);
+        font-family: var(--mono);
+        font-size: 11px;
+      }
+
+      .links a:hover,
+      .links a:focus-visible {
+        background: rgba(240, 193, 90, 0.08);
+      }
+
+      .checklist {
+        margin-top: 22px;
+        padding: 12px 18px;
+        list-style: none;
+      }
+
+      .checklist li {
+        position: relative;
+        margin: 0;
+        padding: 13px 0 13px 30px;
+        color: var(--muted);
+        line-height: 1.6;
+        border-bottom: 1px solid rgba(246, 241, 231, 0.09);
+      }
+
+      .checklist li:last-child {
+        border-bottom: 0;
+      }
+
+      .checklist li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 20px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gold);
+        box-shadow: 0 0 0 5px rgba(240, 193, 90, 0.12);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 22px;
+        align-items: center;
+      }
+
+      .contact {
+        padding: 22px;
+        display: grid;
+        gap: 18px;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .contact img {
+        width: min(230px, 72vw);
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+
+      .contact p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .price {
+        color: var(--gold);
+        font-family: var(--mono);
+      }
+
+      @media (max-width: 760px) {
+        body {
+          overflow: hidden;
+        }
+
+        .chapter-rail {
+          left: 0;
+          right: 0;
+          top: auto;
+          bottom: 0;
+          width: auto;
+          height: 62px;
+          padding: 10px 14px;
+          border-width: 1px 0 0;
+          flex-direction: row;
+          align-items: center;
+        }
+
+        .brand {
+          font-size: 13px;
+        }
+
+        .chapter-rail span {
+          display: none;
+        }
+
+        .meter {
+          height: 34px;
+          width: 72px;
+          margin: 0 auto 0 8px;
+        }
+
+        .chapter-rail output {
+          margin: 0 0 0 auto;
+          font-size: 11px;
+        }
+
+        .back {
+          top: 14px;
+          right: 14px;
+          min-height: 34px;
+          padding: 0 12px;
+        }
+
+        .slide {
+          padding: 60px 18px 92px;
+          place-items: start;
+        }
+
+        .inner {
+          margin: auto 0;
+        }
+
+        h1 {
+          font-size: clamp(35px, 13vw, 54px);
+        }
+
+        h2 {
+          font-size: clamp(28px, 10.4vw, 42px);
+        }
+
+        .lead,
+        .body {
+          font-size: 17px;
+          line-height: 1.78;
+        }
+
+        .grid,
+        .links,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .links a,
+        .links a:nth-child(2n) {
+          border-right: 0;
+        }
+
+        .cmd {
+          padding: 50px 14px 15px;
+          align-items: flex-start;
+        }
+
+        .copy {
+          left: 12px;
+          right: auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-step="0">
+    <div class="topline" aria-hidden="true"><span id="bar"></span></div>
+
+    <aside class="chapter-rail" aria-label="课程进度">
+      <strong class="brand">TYPELESS<br />闯关课</strong>
+      <span id="chapter">开场</span>
+      <div class="meter" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <output id="count" aria-live="polite">01 / 14</output>
+    </aside>
+
+    <button class="back" type="button" data-back>上一步</button>
+
+    <main id="deck" aria-label="TYPELESS 安装教程">
+      <section class="slide active" data-chapter="开场">
+        <div class="inner hero">
+          <p class="eyebrow">给微信里的朋友</p>
+          <h1>TYPELESS 小白安装闯关课</h1>
+          <p class="lead">这份教程按 Windows 写。你只需要会点链接、下载安装包、允许麦克风，然后说出第一句话。</p>
+          <div class="actions">
+            <button class="next primary" type="button" data-next>开始闯关</button>
+            <a class="link-button" href="https://www.typeless.com" target="_blank" rel="noopener">打开官网</a>
+          </div>
+          <p class="wechat-note">官方写法是 Typeless。标题里写 TYPELESS，是为了让微信里的朋友更容易记住。</p>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="认识">
+        <div class="inner">
+          <p class="step-no">STEP 1 / 12</p>
+          <h2>它不是输入法，是把你说的话变成文字的工具</h2>
+          <p class="body">Typeless 的核心用途很简单：你对电脑说话，它帮你转成可以直接发出去的文字。适合写微信、写邮件、整理想法、快速记录。</p>
+          <div class="grid">
+            <article class="card">
+              <b>适合你</b>
+              <p>你打字慢，或者脑子里想得很快，但手跟不上。</p>
+            </article>
+            <article class="card">
+              <b>不神化它</b>
+              <p>它需要网络、麦克风和账号。第一次装好后，先用免费版跑通。</p>
+            </article>
+          </div>
+          <button class="next" type="button" data-next>知道它是干嘛的了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="官网">
+        <div class="inner">
+          <p class="step-no">STEP 2 / 12</p>
+          <h2>先从官网进，不要乱下安装包</h2>
+          <p class="body">小白最容易踩的坑，是在搜索引擎里点到下载站。你只认下面这些入口。</p>
+          <div class="links">
+            <a href="https://www.typeless.com" target="_blank" rel="noopener">Typeless 官网<small>typeless.com</small></a>
+            <a href="https://www.typeless.com/downloads" target="_blank" rel="noopener">官方下载页<small>Windows / macOS</small></a>
+            <a href="https://www.typeless.com/help" target="_blank" rel="noopener">帮助中心<small>出问题先看这里</small></a>
+            <a href="https://www.typeless.com/pricing" target="_blank" rel="noopener">价格说明<small>先用免费版</small></a>
+          </div>
+          <p class="if">如果你打不开官网，先不要去陌生网站下载。后面有一页专门讲国内网络怎么排查。</p>
+          <button class="next" type="button" data-next>官网入口保存好了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="下载">
+        <div class="inner">
+          <p class="step-no">STEP 3 / 12</p>
+          <h2>Windows 用户点 Download for Windows</h2>
+          <p class="body">打开下载页后，找 Windows 版本。通常你会看到 <strong>Download for Windows</strong>。点它，浏览器会开始下载安装包。</p>
+          <div class="cmd" data-copy="https://www.typeless.com/downloads">
+            <span class="tag">link</span>
+            <code>https://www.typeless.com/downloads</code>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <p class="if">本教程主线只按 Windows 写。Mac 用户先看完流程，后面有 Mac 补充说明。</p>
+          <button class="next" type="button" data-next>下载完成了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="安装">
+        <div class="inner">
+          <p class="step-no">STEP 4 / 12</p>
+          <h2>双击安装包，一路按提示装完</h2>
+          <ul class="checklist">
+            <li>打开浏览器的下载列表，找到刚才下载的 Typeless 安装包。</li>
+            <li>双击运行。如果 Windows 弹出安全提示，确认来源是 Typeless 官方下载，再继续。</li>
+            <li>安装过程中不要乱改路径。默认选项通常最稳。</li>
+            <li>安装结束后，桌面或开始菜单里应该能找到 Typeless。</li>
+          </ul>
+          <button class="next" type="button" data-next>安装好了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="账号">
+        <div class="inner">
+          <p class="step-no">STEP 5 / 12</p>
+          <h2>第一次打开，先处理账号</h2>
+          <p class="body">按官方安装说明，Typeless 可能支持 Google 登录或邮箱登录。你看到哪个入口，就用哪个。</p>
+          <div class="grid">
+            <article class="card">
+              <b>能直接注册</b>
+              <p>输入邮箱，去邮箱里找验证码或确认邮件，回到 Typeless 完成登录。</p>
+            </article>
+            <article class="card">
+              <b>看到 Waitlist / 邀请码</b>
+              <p>这不是你操作错了，可能是官方当前开放策略。先截图留着，后面再试。</p>
+            </article>
+          </div>
+          <div class="links">
+            <a href="https://www.typeless.com/help/installation-and-setup" target="_blank" rel="noopener">官方安装说明<small>Installation and setup</small></a>
+            <a href="https://www.typeless.com/help" target="_blank" rel="noopener">帮助中心<small>Help center</small></a>
+          </div>
+          <button class="next" type="button" data-next>账号这一步过了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="权限">
+        <div class="inner">
+          <p class="step-no">STEP 6 / 12</p>
+          <h2>允许麦克风，不然它听不见你</h2>
+          <p class="body">Windows 第一次打开语音工具时，可能会问你要麦克风权限。看到提示就允许。</p>
+          <ul class="checklist">
+            <li>点 Windows 设置。</li>
+            <li>搜索“麦克风隐私设置”。</li>
+            <li>确认“允许应用访问麦克风”是打开的。</li>
+            <li>如果列表里能看到 Typeless，也把它打开。</li>
+          </ul>
+          <p class="if">装好了但没有反应，第一件事就检查麦克风权限。</p>
+          <button class="next" type="button" data-next>麦克风允许了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="测试">
+        <div class="inner">
+          <p class="step-no">STEP 7 / 12</p>
+          <h2>先在记事本里测试，别一上来就发微信</h2>
+          <p class="body">打开 Windows 记事本，点到空白处。再按 Typeless 里显示的启动按钮或快捷键，说一句最简单的话。</p>
+          <div class="cmd say" data-copy="今天我想测试一下 TYPELESS，看看它能不能把我说的话变成文字。">
+            <span class="prompt">说</span>
+            <code>今天我想测试一下 TYPELESS，看看它能不能把我说的话变成文字。</code>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <p class="if">如果没出字，先确认光标在记事本里，再确认麦克风不是静音。</p>
+          <button class="next" type="button" data-next>记事本里出字了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="微信">
+        <div class="inner">
+          <p class="step-no">STEP 8 / 12</p>
+          <h2>再去微信输入框里试</h2>
+          <p class="body">打开电脑版微信，点进一个“文件传输助手”或自己的小号聊天框。先别发给别人，确认文字没问题再发送。</p>
+          <div class="cmd say" data-copy="我现在在测试语音输入。如果这句话能正常出现，说明 TYPELESS 已经可以用了。">
+            <span class="prompt">练习</span>
+            <code>我现在在测试语音输入。如果这句话能正常出现，说明 TYPELESS 已经可以用了。</code>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <p class="if">重要消息发出前一定看一遍。语音输入很快，但你还是最后一道审核。</p>
+          <button class="next" type="button" data-next>微信里也成功了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="网络">
+        <div class="inner">
+          <p class="step-no">STEP 9 / 12</p>
+          <h2>国内访问不稳定，不一定是你操作错了</h2>
+          <p class="body">中国朋友常见的问题不是不会装，而是官网、登录、下载速度受网络影响。按这个顺序排查。</p>
+          <ul class="checklist">
+            <li>先换浏览器：Edge、Chrome 都试一下。</li>
+            <li>再换网络：手机热点、家里 Wi-Fi、校园网可能表现不同。</li>
+            <li>下载慢就等一会儿，不要点不认识的下载站。</li>
+            <li>登录卡住就截图。截图比一句“登不上”更容易判断问题。</li>
+          </ul>
+          <button class="next" type="button" data-next>网络问题知道怎么排查了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="Mac">
+        <div class="inner">
+          <p class="step-no">STEP 10 / 12</p>
+          <h2>Mac 用户看这里：流程一样，权限更多</h2>
+          <p class="body">Mac 用户去同一个下载页，点 <strong>Download for macOS</strong>。下载后通常打开安装包，把 App 拖进 Applications。</p>
+          <ul class="checklist">
+            <li>第一次打开时，如果系统拦截，去“系统设置”里允许打开。</li>
+            <li>语音工具一般需要麦克风权限。</li>
+            <li>如果它要在其他 App 里输入文字，可能还需要辅助功能权限。</li>
+          </ul>
+          <p class="if">这份教程主线是 Windows。Mac 如果卡在权限页，优先看官方帮助中心。</p>
+          <button class="next" type="button" data-next>Mac 补充看完了</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="价格">
+        <div class="inner">
+          <p class="step-no">STEP 11 / 12</p>
+          <h2>先用免费版跑通，不要急着付费</h2>
+          <p class="body">价格页里会说明免费计划和 Pro 计划。小白第一次使用，目标不是买会员，而是确认三件事。</p>
+          <div class="grid">
+            <article class="card">
+              <b>能登录</b>
+              <p>账号能正常打开 Typeless。</p>
+            </article>
+            <article class="card">
+              <b>能识别</b>
+              <p>你说中文，它能稳定变成文字。</p>
+            </article>
+            <article class="card">
+              <b>能输入</b>
+              <p>记事本和微信里都能正常出现文字。</p>
+            </article>
+            <article class="card">
+              <b>再考虑 <span class="price">Pro</span></b>
+              <p>如果你每天都用，再研究付费版是否值得。</p>
+            </article>
+          </div>
+          <button class="next" type="button" data-next>先免费跑通</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="开源">
+        <div class="inner">
+          <p class="step-no">STEP 12 / 12</p>
+          <h2>这份教程也会开源</h2>
+          <p class="body">你现在看到的页面，会整理到 GitHub。别人可以复制、修改、转发，也可以根据自己的网络情况补充说明。</p>
+          <div class="cmd" data-copy="https://github.com/SuperK060319/typeless-wechat-guide">
+            <span class="tag">repo</span>
+            <code>https://github.com/SuperK060319/typeless-wechat-guide</code>
+            <button class="copy" type="button">复制</button>
+          </div>
+          <p class="if">仓库发布后，这里会换成真实 GitHub 地址。现在先把教程内容和页面定下来。</p>
+          <button class="next" type="button" data-next>最后一页</button>
+        </div>
+      </section>
+
+      <section class="slide" data-chapter="联系">
+        <div class="inner split">
+          <div>
+            <p class="eyebrow">收工</p>
+            <h2>卡在哪一步，直接发截图。</h2>
+            <p class="lead">不要只说“我不会”。把你看到的界面、报错、下载页面截图发来，问题会快很多。</p>
+            <div class="actions">
+              <button class="next primary" type="button" data-restart>再看一遍</button>
+              <a class="link-button" href="https://www.typeless.com/help" target="_blank" rel="noopener">官方帮助中心</a>
+            </div>
+          </div>
+          <aside class="contact">
+            <img src="wechat-qrcode.png" alt="SuperKing 微信二维码" />
+            <p><strong>微信联系 SuperKing</strong><br />适合继续聊 AI 工具、安装排障、个人工作流。</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const bar = document.querySelector("#bar");
+      const chapter = document.querySelector("#chapter");
+      const count = document.querySelector("#count");
+      const back = document.querySelector("[data-back]");
+      let index = 0;
+
+      function pad(value) {
+        return String(value).padStart(2, "0");
+      }
+
+      function show(nextIndex) {
+        index = Math.max(0, Math.min(nextIndex, slides.length - 1));
+        slides.forEach((slide, slideIndex) => {
+          slide.classList.toggle("active", slideIndex === index);
+          slide.classList.toggle("past", slideIndex < index);
+        });
+        document.body.dataset.step = String(index);
+        chapter.textContent = slides[index].dataset.chapter || "";
+        count.textContent = `${pad(index + 1)} / ${pad(slides.length)}`;
+        bar.style.width = `${((index + 1) / slides.length) * 100}%`;
+      }
+
+      document.querySelectorAll("[data-next]").forEach((button) => {
+        button.addEventListener("click", () => show(index + 1));
+      });
+
+      document.querySelectorAll("[data-restart]").forEach((button) => {
+        button.addEventListener("click", () => show(0));
+      });
+
+      back.addEventListener("click", () => show(index - 1));
+
+      document.querySelectorAll(".cmd").forEach((block) => {
+        const button = block.querySelector(".copy");
+        if (!button) return;
+        button.addEventListener("click", async () => {
+          const text = block.dataset.copy || block.textContent.trim();
+          try {
+            await navigator.clipboard.writeText(text);
+            button.textContent = "已复制";
+          } catch {
+            button.textContent = "手动复制";
+          }
+          window.setTimeout(() => {
+            button.textContent = "复制";
+          }, 1400);
+        });
+      });
+
+      window.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "PageDown") show(index + 1);
+        if (event.key === "ArrowLeft" || event.key === "PageUp") show(index - 1);
+      });
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      window.addEventListener(
+        "touchstart",
+        (event) => {
+          const touch = event.touches[0];
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "touchend",
+        (event) => {
+          const touch = event.changedTouches[0];
+          const dx = touch.clientX - touchStartX;
+          const dy = touch.clientY - touchStartY;
+          if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+            show(dx < 0 ? index + 1 : index - 1);
+          }
+        },
+        { passive: true }
+      );
+
+      show(0);
+    </script>
+  </body>
+</html>
