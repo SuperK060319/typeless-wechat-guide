@@ -369,8 +369,7 @@
       .card,
       .cmd,
       .links,
-      .checklist,
-      .contact {
+      .checklist {
         border: 1px solid var(--line);
         border-radius: 8px;
         background: var(--panel);
@@ -499,36 +498,6 @@
         box-shadow: 0 0 0 5px rgba(240, 193, 90, 0.12);
       }
 
-      .split {
-        display: grid;
-        grid-template-columns: 1.12fr 0.88fr;
-        gap: 22px;
-        align-items: center;
-      }
-
-      .contact {
-        padding: 22px;
-        display: grid;
-        gap: 18px;
-        justify-items: center;
-        text-align: center;
-      }
-
-      .contact img {
-        width: min(230px, 72vw);
-        aspect-ratio: 1;
-        object-fit: cover;
-        border-radius: 8px;
-        border: 1px solid var(--line);
-        background: #fff;
-      }
-
-      .contact p {
-        margin: 0;
-        color: var(--muted);
-        line-height: 1.7;
-      }
-
       .price {
         color: var(--gold);
         font-family: var(--mono);
@@ -602,8 +571,7 @@
         }
 
         .grid,
-        .links,
-        .split {
+        .links {
           grid-template-columns: 1fr;
         }
 
@@ -739,7 +707,7 @@
             </article>
             <article class="card">
               <b>看到 Waitlist / 邀请码</b>
-              <p>这不是你操作错了，可能是官方当前开放策略。先截图留着，后面再试。</p>
+              <p>这不是你操作错了，按页面提示提交邮箱或邀请码；没有入口就先跳过账号，过一段时间再回官网确认。</p>
             </article>
           </div>
           <div class="links">
@@ -805,7 +773,7 @@
             <li>先换浏览器：Edge、Chrome 都试一下。</li>
             <li>再换网络：手机热点、家里 Wi-Fi、校园网可能表现不同。</li>
             <li>下载慢就等一会儿，不要点不认识的下载站。</li>
-            <li>登录卡住就截图。截图比一句“登不上”更容易判断问题。</li>
+            <li>登录卡住先看页面文字：要验证码就回邮箱找邮件，要权限就点允许，一直转圈就刷新或换网络后重试。</li>
           </ul>
           <button class="next" type="button" data-next>网络问题知道怎么排查了</button>
         </div>
@@ -868,21 +836,24 @@
         </div>
       </section>
 
-      <section class="slide" data-chapter="联系">
-        <div class="inner split">
+      <section class="slide" data-chapter="自查">
+        <div class="inner">
           <div>
             <p class="eyebrow">收工</p>
-            <h2>卡在哪一步，直接发截图。</h2>
-            <p class="lead">不要只说“我不会”。把你看到的界面、报错、下载页面截图发来，问题会快很多。</p>
+            <h2>卡住时，按现象自己往下排。</h2>
+            <p class="lead">不要停在“我不会”。先把当前页面上的关键词对上下面这张清单，大多数问题可以自己跑通。</p>
+            <ul class="checklist">
+              <li>官网打不开：换 Edge / Chrome，再换手机热点或晚一点重试。</li>
+              <li>下载找不到：只回 Typeless 官网下载页，不去第三方下载站。</li>
+              <li>验证码没收到：检查垃圾邮件，等 2 分钟，再重新发送一次。</li>
+              <li>权限被拒绝：去系统设置里打开麦克风、辅助功能或输入权限，再重启 Typeless。</li>
+              <li>微信里不出字：先在记事本测试，记事本成功后再回微信输入框测试。</li>
+            </ul>
             <div class="actions">
               <button class="next primary" type="button" data-restart>再看一遍</button>
               <a class="link-button" href="https://www.typeless.com/help" target="_blank" rel="noopener">官方帮助中心</a>
             </div>
           </div>
-          <aside class="contact">
-            <img src="wechat-qrcode.png" alt="SuperKing 微信二维码" />
-            <p><strong>微信联系 SuperKing</strong><br />适合继续聊 AI 工具、安装排障、个人工作流。</p>
-          </aside>
         </div>
       </section>
     </main>
